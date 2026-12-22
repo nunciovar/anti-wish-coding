@@ -3,10 +3,11 @@
 > 原则：探索期要快而诚实，结论期要冷酷可证伪；禁止用工程仪式挤压科研思考。
 
 ## 1. 两档模式与技能路由（按需加载，不提前加戏）
-- **默认 1 档（探索态 / `scratch/` 内）**：按 `skills/explore/SKILL.md` 执行。直接写极简脚本画图/打印观察，不写软件工程单元测试，可逆改动先做完再汇报。
-- **触发 2 档（`[strict]`、改动 `src/` 核心模块、或产出论文/汇报数据）**：读取并执行 `skills/strict-claim/SKILL.md`。
-- **触发 `/sync`（或发现多版本目录、报告与代码参数不一致、符号含义模糊）**：读取并执行 `skills/symbol-sync/SKILL.md`。**先统一符号和映射，不中断内部探索；仅对外引用不可追溯时暂停引用。**
-- **触发 `/how`、`/receipt` 或 `[自推]`**：读取并执行 `skills/comprehension-check/SKILL.md`。
+> 技能规范源在 `skills/<id>/SKILL.md`；仓库已自带各工具原生副本（OpenCode `.opencode/skills/`、Codex/Antigravity `.agents/skills/`、WorkBuddy `.codebuddy/skills/`）。优先用当前工具的原生技能入口加载同名技能；`templates/` 与 `domains/` 位于项目根目录。
+- **默认 1 档（探索态 / `scratch/` 内）**：加载技能 `explore`。直接写极简脚本画图/打印观察，不写软件工程单元测试，可逆改动先做完再汇报。
+- **触发 2 档（`[strict]`、改动 `src/` 核心模块、或产出论文/汇报数据）**：加载技能 `strict-claim`。
+- **触发 `/sync`（或发现多版本目录、报告与代码参数不一致、符号含义模糊）**：加载技能 `symbol-sync`。**先统一符号和映射，不中断内部探索；仅对外引用不可追溯时暂停引用。**
+- **触发 `/how`、`/receipt` 或 `[自推]`**：加载技能 `comprehension-check`。
 
 ## 2. 五条常驻硬红线（全阶段生效）
 1. **诚实溯源（反事后选参）**：关键参数必须标注来源标签：`derived`（理论推导）/ `literature`（文献）/ `legacy`（历史沿用）/ `debug`（调试试出）/ `swept`（扫参选定）。严禁将 `swept` 或 `debug` 参数写成“理论预测”或“未调参”。

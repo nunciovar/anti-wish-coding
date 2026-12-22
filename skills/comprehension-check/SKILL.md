@@ -1,3 +1,8 @@
+---
+name: comprehension-check
+description: 人类理解权与苏格拉底推导工作流：剥离代码噪音讲清物理数据流（/how）、出 4 题理解回执（/receipt），或在 [自推] 模式下只给引理不代劳完整推导。当用户看不懂代码、准备采信结果或要求自行推导时使用。
+---
+
 # Skill: Comprehension Check（人类理解权剧本）
 
 **触发条件**：
