@@ -34,20 +34,24 @@ anti-wish-coding/
 ```
 
 > 技能唯一正本在 `.agents/skills/<id>/SKILL.md`，不再维护第二份常驻镜像。
+>
+> 常驻规则见 [`AGENTS.md`](AGENTS.md)；模板与清单：[`templates/SYMBOLS.md`](templates/SYMBOLS.md)、[`templates/RESULT_SUMMARY.md`](templates/RESULT_SUMMARY.md)、[`domains/mechanics-checklist.md`](domains/mechanics-checklist.md)、[`examples/eval_judge_template.py`](examples/eval_judge_template.py)。
 
-## 招牌能力：`interrogate`（实证二号审稿人）
+## 核心设计：近乎静音的引导式反许愿编程
 
-大多数 AI 只会顺着夸你的曲线平滑；`interrogate` 专门替你当刻薄审稿人，而且嘴上挑刺不算数，必须跑出可复现反例才算数。它在 `scratch/` 里构造极端边界、换种子、毒丸扰动和独立对照，只把真正跑崩结论的 1–2 个致命漏洞拎出来。
+- **90% 日常探索保持静音无感**：不贴多余标签、不写工程单元测试、不擅自建守护脚本；仅在出现未收敛或静默截断时，附一行真实计数。
+- **仅在临界节点轻声介入**：改核心模块、出论文/汇报图、结果好得反常，或重启旧猜想时，才加载对应技能。
+- **引导式交互，而非长问卷**：发现问题先拎最致命的 1 条，最多给 A/B 两个选项，由人类拍板。
 
 ## 5 个 Skill 速览
 
-| Skill | 负责什么 |
-| --- | --- |
-| `explore` | 1 档探索：极简脚本快速试错，不搞过度封装 |
-| `strict-claim` | 2 档结论验收：参数溯源、防伪独立、数值诊断、4 级结论 |
-| `interrogate` | 实证二号审稿人：主动构造并运行对抗测试，只报跑崩结论的实证反例 |
-| `symbol-sync` | 符号/版本对齐与归档门禁；兼任 30 秒断线重连（Recall 模式） |
-| `comprehension-check` | 讲清物理数据流、理解回执、苏格拉底推导；内置证据/猜测分离（Why 原则） |
+| Skill | 负责什么 | 触发时机 |
+| --- | --- | --- |
+| [`explore`](.agents/skills/explore/SKILL.md) | 1 档探索：极简脚本快速试错，不搞过度封装 | 默认日常探索、扫参、看趋势 |
+| [`strict-claim`](.agents/skills/strict-claim/SKILL.md) | 2 档结论验收：参数溯源、防伪独立、数值诊断、4 级结论 | 改核心模块、出论文/汇报图、结果反直觉 |
+| [`interrogate`](.agents/skills/interrogate/SKILL.md) | 实证二号审稿人：主动构造并运行对抗测试，只报跑崩结论的实证反例 | 投稿/重大结论前，或要求压力测试、推翻结论 |
+| [`symbol-sync`](.agents/skills/symbol-sync/SKILL.md) | 符号/版本对齐与归档门禁；兼任 30 秒断线重连（Recall 模式） | 符号/版本混乱、隔日回项目、重启旧猜想 |
+| [`comprehension-check`](.agents/skills/comprehension-check/SKILL.md) | 讲清物理数据流、理解回执、苏格拉底推导；内置证据/猜测分离（Why 原则） | 看不懂代码、采信结果前、追问历史设计由来 |
 
 ## 工具支持
 
@@ -62,9 +66,9 @@ anti-wish-coding/
 
 ## 30 秒上手
 1. `git clone https://github.com/nunciovar/anti-wish-coding`，用 OpenCode / Codex / Antigravity 打开仓库根目录即可；技能会自动发现。
-2. 并入已有科研项目时，复制 `AGENTS.md` 和 `.agents/skills/`（按需带上 `templates/`、`domains/`）到该项目根目录即可。
+2. 并入已有科研项目时，复制 [`AGENTS.md`](AGENTS.md) 和 `.agents/skills/`（按需带上 `templates/`、`domains/`）到该项目根目录即可。
 3. 如果用 Claude Code 或 WorkBuddy / CodeBuddy，按上表把 `.agents/skills/` 复制到对应目录一次。
-4. 在科研项目根目录放一份 `SYMBOLS.md`（可从 `templates/SYMBOLS.md` 复制），边做边记，无需一次性写全。
+4. 在科研项目根目录放一份 `SYMBOLS.md`（可从 [`templates/SYMBOLS.md`](templates/SYMBOLS.md) 复制），边做边记，无需一次性写全。
 5. 日常探索直接让 Agent 在 `scratch/` 里写极简脚本看现象；准备出结论、合入 `src/` 或遇到反直觉结果时，在提示词前加 `[strict]`，或自然语言点名 `strict-claim` 技能。
 6. 需要对齐符号/版本、隔日回项目或补齐理解时，自然语言点名 `symbol-sync` / `comprehension-check` 技能即可；投稿或重大结论前，点名 `interrogate` 做对抗证伪。
 
