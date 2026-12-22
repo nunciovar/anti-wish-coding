@@ -1,0 +1,10 @@
+# 临时探索区与运行快照（默认不提交到主干，按需手动保留）
+scratch/
+artifacts/
+
+# Python / MATLAB 常见缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+*.asv
+.DS_Store

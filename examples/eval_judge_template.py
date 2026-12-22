@@ -42,7 +42,12 @@ def check_scale_invariance(fit_fn, data, scale=1000.0):
     assert abs(s2 / s1 - scale) / scale < 1e-4, f"缩放后 sigma0 比例异常: {s2 / s1}"
 
 
-def check_run_diagnostics(meta: dict, max_unconverged: int = 0, max_neg_clips: int = 0):
+def check_run_diagnostics(
+    meta: dict,
+    max_unconverged: int = 0,
+    max_neg_clips: int = 0,
+    require_independent: bool = True,
+):
     """动态读取运行元数据中的诊断计数，防止“只打印不检查”。"""
     for key in ("unconverged_steps", "neg_energy_clips", "is_independent_sample"):
         assert key in meta, f"运行元数据缺少必备诊断字段: {key}"
@@ -52,13 +57,17 @@ def check_run_diagnostics(meta: dict, max_unconverged: int = 0, max_neg_clips: i
     assert meta["neg_energy_clips"] <= max_neg_clips, (
         f"存在异常负能量截断: {meta['neg_energy_clips']} > {max_neg_clips}"
     )
+    if require_independent:
+        assert meta["is_independent_sample"] is True, (
+            f"当前样本不是独立验证样本: is_independent_sample={meta['is_independent_sample']!r}"
+        )
 
 
 if __name__ == "__main__":
     def demo_survival(sigma, m=6.0, sigma0=120.0):
         return np.exp(-((sigma / sigma0) ** m))
 
-    def demo_mle_fit(samples):
+    def demo_lsq_fit(samples):
         x = np.sort(np.asarray(samples, dtype=float))
         n = len(x)
         p_fail = (np.arange(1, n + 1) - 0.5) / n
@@ -69,9 +78,9 @@ if __name__ == "__main__":
         return m_hat, sigma0_hat
 
     check_probability_axioms(demo_survival)
-    res = check_synthetic_recovery(demo_mle_fit)
+    res = check_synthetic_recovery(demo_lsq_fit)
     rng = np.random.default_rng(0)
     sample = 120.0 * (-np.log(rng.uniform(1e-4, 1 - 1e-4, 500))) ** (1.0 / 6.0)
-    check_scale_invariance(demo_mle_fit, sample)
+    check_scale_invariance(demo_lsq_fit, sample)
     check_run_diagnostics({"unconverged_steps": 0, "neg_energy_clips": 0, "is_independent_sample": True})
     print("PASS: 所有物理/统计不变量与诊断检查通过 ->", res)
