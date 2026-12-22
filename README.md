@@ -19,15 +19,15 @@
 
 ## 5 个 Skill
 
-规则统一放在 `.agents/skills/` 下，各司其职且不维护重复镜像：
+规则统一放在 `.agents/skills/` 下，不维护重复镜像。每个技能目录采用双文件分工：**`SKILL.md` 给 AI 执行（精简唯一真源），`README.md` 给人类阅读（说明与示例，不占 AI 上下文）**。点击下方技能名可直接查看说明与示例：
 
 | Skill | 触发场景 | 主要负责什么 |
 | :--- | :--- | :--- |
-| [`explore`](.agents/skills/explore/SKILL.md) | 日常探索（默认） | 1 档低摩擦试错：用最少代码出图看趋势，禁止过度封装与后台守护脚本 |
-| [`strict-claim`](.agents/skills/strict-claim/SKILL.md) | 改 `src/` / 出正式结论 | 2 档验收：核查参数来源标签、样本独立性、数值诊断与动态裁判，输出四级结论及不可声称边界 |
-| [`interrogate`](.agents/skills/interrogate/SKILL.md) | 投稿前 / 压力测试（显式点名） | 实证二号审稿人：在 `scratch/` 跑极端边界、换种子与毒丸扰动，只优先汇报复现出反例的致命漏洞 |
-| [`symbol-sync`](.agents/skills/symbol-sync/SKILL.md) | 符号冲突 / 归档与复工 | 维护唯一 `SYMBOLS.md`、陈旧报告三档分流与旧猜想复活门禁，兼任 30 秒只读进度回顾 |
-| [`comprehension-check`](.agents/skills/comprehension-check/SKILL.md) | 看不懂代码 / 自主推导 / 溯源 | 梳理物理数据流、结论前四题理解回执、苏格拉底引导推导，以及追问历史设计时的证据与推测分离 |
+| [`explore`](.agents/skills/explore/) | 日常探索（默认） | 1 档低摩擦试错：用最少代码出图看趋势，禁止过度封装与后台守护脚本 |
+| [`strict-claim`](.agents/skills/strict-claim/) | 改 `src/` / 出正式结论 | 2 档验收：核查参数来源标签、样本独立性、数值诊断与动态裁判，输出四级结论及不可声称边界 |
+| [`interrogate`](.agents/skills/interrogate/) | 投稿前 / 压力测试（显式点名） | 实证二号审稿人：在 `scratch/` 跑极端边界、换种子与毒丸扰动，只优先汇报复现出反例的致命漏洞 |
+| [`symbol-sync`](.agents/skills/symbol-sync/) | 符号冲突 / 归档与复工 | 维护唯一 `SYMBOLS.md`、陈旧报告三档分流与旧猜想复活门禁，兼任 30 秒只读进度回顾 |
+| [`comprehension-check`](.agents/skills/comprehension-check/) | 看不懂代码 / 自主推导 / 溯源 | 梳理物理数据流、结论前四题理解回执、苏格拉底引导推导，以及追问历史设计时的证据与推测分离 |
 
 ## 典型使用节奏
 
@@ -50,7 +50,7 @@
 | **Claude Code** | `.claude/skills/` | 克隆后把 `.agents/skills/` 复制过去一次即可 |
 | **WorkBuddy / CodeBuddy** | `.codebuddy/skills/` | 同上，把 `.agents/skills/` 复制过去一次即可 |
 
-## 目录结构（v0.5 · 13 个文件）
+## 目录结构（v0.5 · 18 个文件）
 
 ~~~text
 anti-wish-coding/
@@ -58,12 +58,12 @@ anti-wish-coding/
 ├── AGENTS.md                        # 常驻底线与技能路由
 ├── LICENSE
 ├── .gitignore
-├── .agents/skills/                  # 唯一技能源（不维护重复镜像）
-│   ├── explore/SKILL.md
-│   ├── strict-claim/SKILL.md
-│   ├── interrogate/SKILL.md
-│   ├── symbol-sync/SKILL.md
-│   └── comprehension-check/SKILL.md
+├── .agents/skills/                  # 唯一技能源（每项含 AI 规则 SKILL.md + 人类说明 README.md）
+│   ├── explore/                     # SKILL.md + README.md
+│   ├── strict-claim/                # SKILL.md + README.md
+│   ├── interrogate/                 # SKILL.md + README.md
+│   ├── symbol-sync/                 # SKILL.md + README.md
+│   └── comprehension-check/         # SKILL.md + README.md
 ├── templates/
 │   ├── SYMBOLS.md                   # 项目统一符号表模板
 │   └── RESULT_SUMMARY.md            # 分级结论与数值诊断摘要模板
