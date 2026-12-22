@@ -1,7 +1,9 @@
 """
 只读物理裁判脚本示例（Read-Only Judge Template）
-规则：AI Agent 禁止修改本文件；仅允许修改被测求解器/拟合模块以通过校验。
-示例场景：单通道 / 双通道 Weibull 存活概率与参数反演自洽检查。
+规则：
+1. AI Agent 禁止修改本文件；仅允许修改被测求解器/拟合模块以通过校验。
+2. 禁止在裁判脚本中硬编码具体实验结果常量，所有被测数据与元数据必须动态读取。
+3. 校验失败时直接抛出明确物理/统计错误，禁止仅匹配日志字符串前缀。
 """
 
 import numpy as np
@@ -19,7 +21,7 @@ def check_probability_axioms(survival_fn, sigma_grid=None):
 
 
 def check_synthetic_recovery(fit_fn, m_true=6.0, sigma0_true=120.0, n_samples=5000, seed=42):
-    """合成数据参数还原测试：检查拟合器能否从无噪合成数据中还原真值。"""
+    """合成数据参数还原测试：检查拟合器能否从独立合成数据中还原真值。"""
     rng = np.random.default_rng(seed)
     u = rng.uniform(1e-6, 1.0 - 1e-6, size=n_samples)
     synthetic_strength = sigma0_true * (-np.log(u)) ** (1.0 / m_true)
@@ -40,13 +42,23 @@ def check_scale_invariance(fit_fn, data, scale=1000.0):
     assert abs(s2 / s1 - scale) / scale < 1e-4, f"缩放后 sigma0 比例异常: {s2 / s1}"
 
 
+def check_run_diagnostics(meta: dict, max_unconverged: int = 0, max_neg_clips: int = 0):
+    """动态读取运行元数据中的诊断计数，防止“只打印不检查”。"""
+    for key in ("unconverged_steps", "neg_energy_clips", "is_independent_sample"):
+        assert key in meta, f"运行元数据缺少必备诊断字段: {key}"
+    assert meta["unconverged_steps"] <= max_unconverged, (
+        f"存在未收敛步数: {meta['unconverged_steps']} > {max_unconverged}"
+    )
+    assert meta["neg_energy_clips"] <= max_neg_clips, (
+        f"存在异常负能量截断: {meta['neg_energy_clips']} > {max_neg_clips}"
+    )
+
+
 if __name__ == "__main__":
-    # 替换为从你的 src/ 导入真实函数
     def demo_survival(sigma, m=6.0, sigma0=120.0):
         return np.exp(-((sigma / sigma0) ** m))
 
     def demo_mle_fit(samples):
-        # 简单示例：用 Weibull 线性化最小二乘做演示（实际可换为你的 MLE / 双通道拟合）
         x = np.sort(np.asarray(samples, dtype=float))
         n = len(x)
         p_fail = (np.arange(1, n + 1) - 0.5) / n
@@ -61,4 +73,5 @@ if __name__ == "__main__":
     rng = np.random.default_rng(0)
     sample = 120.0 * (-np.log(rng.uniform(1e-4, 1 - 1e-4, 500))) ** (1.0 / 6.0)
     check_scale_invariance(demo_mle_fit, sample)
-    print("PASS: 所有物理/统计不变量检查通过 ->", res)
+    check_run_diagnostics({"unconverged_steps": 0, "neg_energy_clips": 0, "is_independent_sample": True})
+    print("PASS: 所有物理/统计不变量与诊断检查通过 ->", res)
