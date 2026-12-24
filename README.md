@@ -42,13 +42,15 @@
 
 将本仓库的 [`AGENTS.md`](AGENTS.md) 和 `.agents/skills/` 复制到你的科研项目根目录即可启用（需要模板或力学校验清单时，顺手把 `templates/` 和 `domains/` 一并拷过去）。各客户端的技能读取路径如下：
 
-| 工具 | 技能目录 | 说明 |
-| :--- | :--- | :--- |
-| **OpenCode** | `.agents/skills/` | 默认读取；若个别环境未自动识别，手动复制一份到 `.opencode/skills/` 即可 |
-| **Codex** | `.agents/skills/` | 自动发现，也可以用 `/skills` 或 `$strict-claim` 显式点名 |
-| **Antigravity** | `.agents/skills/` | 技能会自动注册进 `/` 菜单 |
-| **Claude Code** | `.claude/skills/` | 克隆后把 `.agents/skills/` 复制过去一次即可 |
-| **WorkBuddy / CodeBuddy** | `.codebuddy/skills/` | 同上，把 `.agents/skills/` 复制过去一次即可 |
+| 工具 | 技能目录 | 显式调用方式 | 说明 |
+| :--- | :--- | :--- | :--- |
+| **OpenCode** | `.agents/skills/` | `/skill-name` 或自然语言 | 默认读取；若个别环境未自动识别，手动复制一份到 `.opencode/skills/` 即可 |
+| **Codex** | `.agents/skills/` | `$skill-name`（输入 `$` 看列表）或自然语言 | 自动发现；Codex 使用 `$` 前缀调用技能，而非 `/` 斜杠 |
+| **Antigravity** | `.agents/skills/` | `/` 菜单选择或自然语言 | 技能会自动注册进 `/` 菜单 |
+| **Claude Code** | `.claude/skills/` | `/skill-name` 或自然语言 | 克隆后把 `.agents/skills/` 复制过去一次即可 |
+| **WorkBuddy / CodeBuddy** | `.codebuddy/skills/` | 按客户端菜单或自然语言 | 同上，把 `.agents/skills/` 复制过去一次即可 |
+
+> 不同客户端的快捷键前缀略有差异，但底层技能规范一致；**直接用自然语言点名 Skill 名称**（例如“用 `strict-claim` 验收一下”）在各工具中均通用。
 
 ## 目录结构（v0.5 · 18 个文件）
 
